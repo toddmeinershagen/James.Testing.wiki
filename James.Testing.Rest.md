@@ -11,14 +11,14 @@ All requests begin with the Request keyword and use a fluent syntax going forwar
 ### Verifying a GET Request
 Most of the time, testers will be calling your API and wanting to get back some information to verify.  The Get() method provides an interface for specifying the uri and return type so that the tester can Verify() things in a strongly-typed setting.
 
-**Example:**
+**Example:  Gathering a list of entities**
 
 	Request
 		.Get<IEnumerable<Person>>("http://somehost.com/People")
 		.Verify(r => r.Body.Count == 2)
 		.Verify(r => r.StatusCode == HttpStatusCode.OK);
 
-**Example:**
+**Example:  Getting one entity**
 
 	Request
 		.Get<Person>("http://somehose.com/People/1")
