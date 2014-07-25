@@ -35,7 +35,8 @@ There will be times that testers want to create a resource and verify.  The Post
 		.Post<Person, Guid>("http://somehost.com/People", 
 			new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
 		.Verify(r => r.StatusCode == HttpStatusCode.Created)
-		.Verify(r => r.Body != Guid.Empty);
+		.Verify(r => r.Body != Guid.Empty)
+		.Verify(r => r.Headers.Location.OriginalString != string.Empty);
 
 ### Verifying a DELETE Request
 
