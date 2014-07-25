@@ -32,7 +32,8 @@ There will be times that testers want to create a resource and verify.  The Post
 **Example:**
 
 	Request
-		.Post<Person, Guid>("http://somehost.com/People", new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
+		.Post<Person, Guid>("http://somehost.com/People", 
+			new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
 		.Verify(r => r.StatusCode == HttpStatusCode.Created)
 		.Verify(r => r.Body != Guid.Empty);
 
