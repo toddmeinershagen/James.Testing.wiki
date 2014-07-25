@@ -9,7 +9,7 @@ Requests
 All requests begin with the Request keyword and use a fluent syntax going forward.  No need for a novice coder to have to new() up any variables.  All responses have a StatusCode, Body, and Headers.
 
 ### Verifying a GET Request
-Most of the time, QA people will be calling your API and wanting to get back some information to verify.  The Get() method provides an interface for specifying the uri and return type so that the coder can Verify() things in a strongly-typed setting.  All responses have 
+Most of the time, testers will be calling your API and wanting to get back some information to verify.  The Get() method provides an interface for specifying the uri and return type so that the tester can Verify() things in a strongly-typed setting.
 
 **Example:**
 
@@ -17,8 +17,21 @@ Most of the time, QA people will be calling your API and wanting to get back som
 		.Get<IEnumerable<Person>>("http://somehost.com/People")
 		.Verify(r => r.Body.Count == 2)
 		.Verify(r => r.StatusCode == HttpStatusCode.OK);
+**Example:**
+	Request
+		.Get<Person>("http://somehose.com/People/1")
+		.Verify(r => r.Body.Id = 1)
+		.Verify(r => r.Body.FirstName == "Todd")
+		.Verify(r => r.Body.LastName = "Meinershagen");
 
 ### Verifying a POST Request
+There will be times that testers want to create a resource and verify.  The Post() method provides the ability to specify a uri, an object to post, and the return type so that the tester can Verify() things in a strongly-typed setting.
+
+**Example:**
+	Request
+		.Post<Person, Guid>("http://somehost.com/People", new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
+		.Verify(r => r.StatusCode == HttpStatusCode.Created)
+		.Verify(r => r.Body != Guid.Empty);
 
 ### Verifying a DELETE Request
 
