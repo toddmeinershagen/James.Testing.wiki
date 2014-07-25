@@ -17,7 +17,9 @@ Most of the time, testers will be calling your API and wanting to get back some 
 		.Get<IEnumerable<Person>>("http://somehost.com/People")
 		.Verify(r => r.Body.Count == 2)
 		.Verify(r => r.StatusCode == HttpStatusCode.OK);
+
 **Example:**
+
 	Request
 		.Get<Person>("http://somehose.com/People/1")
 		.Verify(r => r.Body.Id = 1)
