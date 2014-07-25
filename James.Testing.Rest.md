@@ -46,7 +46,7 @@ Sometimes the fluent interface will not work for all test scenarios because you 
 
 **Example:**
 
-	var locationUri;
+	string locationUri;
 
 	Request
 		.Post<Person, Guid>("http://somehost.com/People", 
