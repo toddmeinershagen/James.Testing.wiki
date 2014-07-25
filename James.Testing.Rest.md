@@ -18,30 +18,8 @@ Most of the time, QA people will be calling your API and wanting to get back som
 		.Verify(r => r.Body.Count == 2)
 		.Verify(r => r.StatusCode == HttpStatusCode.OK);
 
+### Verifying a POST Request
 
+### Verifying a DELETE Request
 
-### Executing an Action with a Timeout Period
-
-In other cases, you might want to execute a given action for a given time period.  For instance, if you have a requirement to expect a response within 30 seconds, you can set the maximum timeout period to 30 seconds for your assertions.  This method also allows a user to set a given wait time between executions of a given action.
-
-**Example:**
-
-	var counter = 0;
-	Action action = () => counter++;
-	action.ExecuteWithTimeout(timeoutInSeconds, waitTimeInSeconds);
-
-### Executing an Action while Gulping Exceptions
-
-Sometimes when you execute an action you expect an exception to occur, but you don't want the exception to cause a failure because there is something else you need to verify.  This method will do just the trick.
-
-**Example:**
-
-	var counter = 0;
-	Action retryAction = () =>
-		{
-			while (counter++ < 3)
-			{}
-		};
-
-	action.GulpException();
-	counter.Should().Be(3);
+### Verifying a PUT Request
