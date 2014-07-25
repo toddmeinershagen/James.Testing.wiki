@@ -30,6 +30,7 @@ Most of the time, testers will be calling your API and wanting to get back some 
 There will be times that testers want to create a resource and verify.  The Post() method provides the ability to specify a uri, an object to post, and the return type so that the tester can Verify() things in a strongly-typed setting.
 
 **Example:**
+
 	Request
 		.Post<Person, Guid>("http://somehost.com/People", new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
 		.Verify(r => r.StatusCode == HttpStatusCode.Created)
