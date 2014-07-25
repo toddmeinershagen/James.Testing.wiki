@@ -73,4 +73,5 @@ The James.Testing.Rest library also provides methods for debugging your tests.  
 
 	Request
 		.Get<Person>("http://somehost.com/People/1")
-		.DebugPrint("This is a message that I want to include in the output for testing.");
+		.DebugPrint("I am now going to verify the last name.")
+		.Verify(r => r.LastName == "Meinershagen");
