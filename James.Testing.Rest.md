@@ -40,3 +40,21 @@ There will be times that testers want to create a resource and verify.  The Post
 ### Verifying a DELETE Request
 
 ### Verifying a PUT Request
+
+### Storing Out Parameters
+Sometimes the fluent interface will not work for all test scenarios because you will need to make multiple calls and share data.  In order to do this, the library provides a Store() method to allow you to output data from your responses in local variables.
+
+**Example:**
+
+	var locationUri;
+
+	Request
+		.Post<Person, Guid>("http://somehost.com/People", 
+			new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
+		.Store(out locationUri, r => r.Headers.Location.OriginalString);
+
+	Request
+		.Get<Person>(locationUri)
+		.Verify(r => r.Body.Id = 2)
+		.Verify(r => r.Body.FirstName == "Todd")
+		.Verify(r => r.Body.LastName = "Meinershagen");
