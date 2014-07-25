@@ -59,3 +59,18 @@ Sometimes the fluent interface will not work for all test scenarios because you 
 		.Verify(r => r.Body.Id = 2)
 		.Verify(r => r.Body.FirstName == "Todd")
 		.Verify(r => r.Body.LastName = "Meinershagen");
+
+### Debugging
+The James.Testing.Rest library also provides methods for debugging your tests.  In some cases, testers will want to write out to the console values within their tests as they are constructing them.  This is achieved by simply calling the DebugPrint() method.
+
+**Example:  Printing out a property**
+
+	Request
+		.Get<Person>("http://somehost.com/People/1")
+		.DebugPrint(r => r.Body.FirstName);
+
+**Example:  Printing out a message**
+
+	Request
+		.Get<Person>("http://somehost.com/People/1")
+		.DebugPrint("This is a message that I want to include in the output for testing.");
