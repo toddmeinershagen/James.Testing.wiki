@@ -16,7 +16,7 @@ Most of the time, testers will be calling your API and wanting to get back some 
 	Request
 		.Get<IEnumerable<Person>>("http://somehost.com/People")
 		.Verify(r => r.Body.Count == 2)
-		.Verify(r => r.StatusCode == HttpStatusCode.OK);
+		.VerifyThat(r => r.StatusCode).Is(HttpStatusCode.OK);
 
 **Example:  Getting one entity**
 
@@ -34,7 +34,7 @@ There will be times that testers want to create a resource and verify.  The Post
 	Request
 		.Post<Person, Guid>("http://somehost.com/People", 
 			new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
-		.Verify(r => r.StatusCode == HttpStatusCode.Created)
+		.VerifyThat(r => r.StatusCode).Is(HttpStatusCode.Created)
 		.Verify(r => r.Body != Guid.Empty)
 		.Verify(r => r.Headers.Location.OriginalString != string.Empty);
 
