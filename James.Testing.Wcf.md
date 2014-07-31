@@ -52,7 +52,7 @@ In the above example, as in the first, no return type is specified because the l
 
 In the example above, the return type is not specified because the lambda is an action.  However, the caller has specified a custom FaultException<T> so that the Fault property will be properly typed for further verification.  Note again that the Result is of type Result and is equal to the Result.Empty value.
 
-**Example:  Multi-threaded calling
+**Example:  Multi-threaded calling**
 
 	   Action action1 = () =>
             Service<IPersonService>
