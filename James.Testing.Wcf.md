@@ -18,6 +18,8 @@ All service calls begin with the Service keyword and the type of service interfa
                 .Verify(r => r.Result.Person.LastName == "Meinershagen")
                 .Verify(r => r.Fault == null);
 
+In the example above, a result type is not needed because it can be inferred from the lambda funtion that is being used within the Call() method.  In addition, if a FaultException<T> is not specified, it will default to the generic FaultException().
+
 **Example:  Functions - Calling operation with custom fault result**
 
 	Service<IPersonService>
@@ -28,12 +30,16 @@ All service calls begin with the Service keyword and the type of service interfa
                 .Verify(r => r.Fault.Detail.StatusDescription == "PersonNotFound")
                 .Verify(r => r.Fault.Detail.StatusCode == 404);
 
+In the example above, a result and custom FaultException<T> type is specified.  This informs the library when returning the fault for further verification.
+
 **Example:  Actions - Calling operation successfully with no result**
 
 	Service<IPersonService>
                 .Call(x => x.MarkPersonAsFavorite(_id));
                 .Verify(r => r.Result == Result.Empty)
                 .Verify(r => r.Fault == null);
+
+In the above example, as in the first, no return type is specified because the lambda within the Call() method is an action with a void return.  You will notice that the Result property is of type Result and is equal to the Result.Empty value.  A FaultException<T> is also not specified, so it is defaulted to FaultException.  
 
 **Example:  Actions - Calling operation unsuccessfully with no result**
 
@@ -43,3 +49,5 @@ All service calls begin with the Service keyword and the type of service interfa
                 .Verify(r => r.Fault.Detail.Message == "This is the message.")
                 .Verify(r => r.Fault.Detail.StatusDescription == "BadRequest")
                 .Verify(r => r.Fault.Detail.StatusCode == 400);
+
+In the example above, the return type is not specified because the lambda is an action.  However, the caller has specified a custom FaultException<T> so that the Fault property will be properly typed for further verification.  Note again that the Result is of type Result and is equal to the Result.Empty value.
