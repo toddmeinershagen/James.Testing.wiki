@@ -54,7 +54,7 @@ In the example above, the return type is not specified because the lambda is an 
 
 **Example:  Multi-threaded calling
 
-	Action action1 = () =>
+	   Action action1 = () =>
             Service<IPersonService>
                 .Call(x => x.GetPerson(new GetPersonRequest{Id = Guid.NewGuid()}))
                 .Verify(r => r.Result.Person.FirstName == "Todd");
