@@ -1,4 +1,4 @@
-James.Testing.Rest is a dead simple library for calling soap-based services. It is designed to be simple enough for QA folks to leverage it in their own automation. In order to add it to your projects, you can use the following in the NuGet package manager console.
+James.Testing.Rest is a dead simple library for calling soap-based services. It is designed to be simple enough for QA folks to leverage it in their own automation but powerful enough to be leverage in multi-threaded scenarios such as performance testing. In order to add it to your projects, you can use the following in the NuGet package manager console.
 
      >install-package James.Testing.Wcf
 
@@ -51,3 +51,20 @@ In the above example, as in the first, no return type is specified because the l
                 .Verify(r => r.Fault.Detail.StatusCode == 400);
 
 In the example above, the return type is not specified because the lambda is an action.  However, the caller has specified a custom FaultException<T> so that the Fault property will be properly typed for further verification.  Note again that the Result is of type Result and is equal to the Result.Empty value.
+
+**Example:  Multi-threaded calling
+
+	Action action1 = () =>
+            Service<IPersonService>
+                .Call(x => x.GetPerson(new GetPersonRequest{Id = Guid.NewGuid()}))
+                .Verify(r => r.Result.Person.FirstName == "Todd");
+
+            Action action2 = () =>
+                Service<IPersonService>
+                    .Call(x => x.MarkPersonAsFavorite(Guid.NewGuid()))
+                    .Verify(r => r.Result == Result.Empty)
+                    .Verify(r => r.Fault == null);
+
+            Parallel.Invoke(action1, action2);
+
+In the example above, two actions are prepared calling different operations of the SOAP-based service.  Both actions are executed simultaneously within different threads and can maintain different responses.  This is particularly useful in performance or load testing cases.
