@@ -54,17 +54,17 @@ In the example above, the return type is not specified because the lambda is an 
 
 **Example:  Multi-threaded calling**
 
-	   Action action1 = () =>
-            Service<IPersonService>
+	Action action1 = () =>
+		Service<IPersonService>
                 .Call(x => x.GetPerson(new GetPersonRequest{Id = Guid.NewGuid()}))
                 .Verify(r => r.Result.Person.FirstName == "Todd");
 
-            Action action2 = () =>
+	Action action2 = () =>
                 Service<IPersonService>
-                    .Call(x => x.MarkPersonAsFavorite(Guid.NewGuid()))
-                    .Verify(r => r.Result == Result.Empty)
-                    .Verify(r => r.Fault == null);
+		.Call(x => x.MarkPersonAsFavorite(Guid.NewGuid()))
+		.Verify(r => r.Result == Result.Empty)
+		.Verify(r => r.Fault == null);
 
-            Parallel.Invoke(action1, action2);
+	Parallel.Invoke(action1, action2);
 
 In the example above, two actions are prepared calling different operations of the SOAP-based service.  Both actions are executed simultaneously within different threads and can maintain different responses.  This is particularly useful in performance or load testing cases.
