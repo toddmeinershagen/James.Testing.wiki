@@ -21,7 +21,8 @@ All service calls begin with the Service keyword and the type of service interfa
 **Example - Calling operation with failure result**
 
 	Service<IPersonService>
-                .Call<GetPersonResult, FaultException<GeneralFault>>(x => x.GetPerson(new GetPersonRequest {Id = _id}));
+                .Call<GetPersonResult, FaultException<GeneralFault>>
+                	(x => x.GetPerson(new GetPersonRequest {Id = _id}));
                 .Verify(r => r.Result == null)
                 .Verify(r => r.Fault.Detail.Message == "This is the message.")
                 .Verify(r => r.Fault.Detail.StatusDescription == "PersonNotFound")
