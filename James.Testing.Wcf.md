@@ -1,6 +1,6 @@
 James.Testing.Rest is a dead simple library for calling soap-based services. It is designed to be simple enough for QA folks to leverage it in their own automation. In order to add it to your projects, you can use the following in the NuGet package manager console.
 
->install-package James.Testing.Wcf
+     >install-package James.Testing.Wcf
 
 Below is a description of the supported features. There will be more coming in the near future!
 
