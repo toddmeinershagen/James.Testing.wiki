@@ -44,7 +44,7 @@ There will be times testers want to delete a resource and verify.  The Delete() 
 **Example:**
 
 	Request
-		.Delete(GetUriString(DeleteModule.PeopleResource) + "/" + DeleteModule.AcceptedId);
+		.Delete(GetUriString(DeleteModule.PeopleResource) + "/" + DeleteId);
 		.Verify(r => r.StatusCode == HttpStatusCode.NoContent);
 		.Verify(r => string.IsNullOrEmpty(r.Body));
 
