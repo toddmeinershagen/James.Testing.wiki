@@ -39,6 +39,14 @@ There will be times that testers want to create a resource and verify.  The Post
 		.Verify(r => r.Headers.Location.OriginalString != string.Empty);
 
 ### Verifying a DELETE Request
+There will be times testers want to delete a resource and verify.  The Delete() method provides the ability to specify a uri (including an id) and returns a response that has an empty body and a status code (200-OK, 202-Accepted, or 204-NoContent).
+
+**Example:**
+
+	Request
+		.Delete(GetUriString(DeleteModule.PeopleResource) + "/" + DeleteModule.AcceptedId);
+		.Verify(r => r.StatusCode == HttpStatusCode.NoContent);
+		.Verify(r => string.IsNullOrEmpty(r.Body));
 
 ### Verifying a PUT Request
 
