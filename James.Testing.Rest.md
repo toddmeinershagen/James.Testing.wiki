@@ -6,7 +6,20 @@ Below is a description of the supported features.  There will be more coming in 
 
 Requests
 -----------------
-All requests begin with the Request keyword and use a fluent syntax going forward.  No need for a novice coder to have to new() up any variables.  All responses have a StatusCode, Body, and Headers.
+All requests begin with the Request keyword and use a fluent syntax going forward.  No need for a novice coder to have to new() up any variables.  For any given request, you can add both headers and query string parameters, if you like.
+
+**Example:  All of the available parts of a request**
+	var response = Request
+		.WithUri("http://www.somehost.com")
+		.WithHeaders(new { x_requested_with = "XMLHttpRequest", FirstName = "Todd" })
+		.WithQuery(new { Id = 1, Test = "Some test value." })
+		.Get();
+
+Notice that headers accepts an anonymous object with any number of properties.  For each property, a header will be sent.  If there are "_" in the name of the property, they will be replaced with "-" characters.  In this case, the x_requested_with property renders a header as "x-requested-with".  
+
+Notice also that query accepts an anonymous object with any number of properties.  For each property, a query string parameter will be sent with its corresponding value.  All values are sent as strings, so the ToString() property of any value will be assigned.
+
+All responses have a StatusCode, Body, and Headers.
 
 ### Verifying a GET Request
 Most of the time, testers will be calling your API and wanting to get back some information to verify.  The Get() method provides an interface for specifying the uri and return type so that the tester can Verify() things in a strongly-typed setting.
@@ -14,14 +27,16 @@ Most of the time, testers will be calling your API and wanting to get back some 
 **Example:  Gathering a list of entities**
 
 	Request
-		.Get<IEnumerable<Person>>("http://somehost.com/People")
+		.WithUri("http://somehost.com/People")
+		.Get<IEnumerable<Person>>()
 		.Verify(r => r.Body.Count == 2)
 		.VerifyThat(r => r.StatusCode).Is(HttpStatusCode.OK);
 
 **Example:  Getting one entity**
 
 	Request
-		.Get<Person>("http://somehose.com/People/1")
+		.WithUri("http://somehost.com/People/1")
+		.Get<Person>("http://somehose.com/People")
 		.Verify(r => r.Body.Id = 1)
 		.Verify(r => r.Body.FirstName == "Todd")
 		.Verify(r => r.Body.LastName = "Meinershagen");
@@ -32,8 +47,8 @@ There will be times that testers want to create a resource and verify.  The Post
 **Example:**
 
 	Request
-		.Post<Person, Guid>("http://somehost.com/People", 
-			new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
+		.WithUri("http://somehost.com/People")
+		.Post<Person, Guid>(new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
 		.VerifyThat(r => r.StatusCode).Is(HttpStatusCode.Created)
 		.Verify(r => r.Body != Guid.Empty)
 		.Verify(r => r.Headers.Location.OriginalString != string.Empty);
@@ -44,7 +59,8 @@ There will be times testers want to delete a resource and verify.  The Delete() 
 **Example:**
 
 	Request
-		.Delete(GetUriString(DeleteModule.PeopleResource) + "/" + DeleteId);
+		.WithUri(GetUriString(DeleteModule.PeopleResource) + "/" + DeleteId)
+		.Delete();
 		.Verify(r => r.StatusCode == HttpStatusCode.NoContent);
 		.Verify(r => string.IsNullOrEmpty(r.Body));
 
@@ -58,12 +74,13 @@ Sometimes the fluent interface will not work for all test scenarios because you 
 	string locationUri;
 
 	Request
-		.Post<Person, Guid>("http://somehost.com/People", 
-			new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
+		.WithUri("http://somehost.com/People")
+		.Post<Person, Guid>(new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
 		.Store(out locationUri, r => r.Headers.Location.OriginalString);
 
 	Request
-		.Get<Person>(locationUri)
+		.WithUri(locationUri)
+		.Get<Person>()
 		.Verify(r => r.Body.Id = 2)
 		.Verify(r => r.Body.FirstName == "Todd")
 		.Verify(r => r.Body.LastName = "Meinershagen");
@@ -74,12 +91,14 @@ The James.Testing.Rest library also provides methods for debugging your tests.  
 **Example:  Printing out a property**
 
 	Request
-		.Get<Person>("http://somehost.com/People/1")
+		.WithUri("http://somehost.com/People/1")
+		.Get<Person>()
 		.DebugPrint(r => r.Body.FirstName);
 
 **Example:  Printing out a message**
 
 	Request
-		.Get<Person>("http://somehost.com/People/1")
+		.WithUri("http://somehost.com/People/1")
+		.Get<Person>()
 		.DebugPrint("I am now going to verify the last name.")
 		.Verify(r => r.LastName == "Meinershagen");
