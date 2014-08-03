@@ -23,12 +23,13 @@ Notice also that WithQuery() method accepts an anonymous object with any number 
 All responses have a StatusCode, Body, and Headers.
 
 ### Verifying a GET Request
+
 Most of the time, testers will be calling your API and wanting to get back some information to verify.  The Get() method provides an interface for specifying the uri and return type so that the tester can Verify() things in a strongly-typed setting.
 
 **Example:  Gathering a list of entities**
 
 	Request
-		.WithUri("http://somehost.com/People")
+		.WithUri("http://www.somehost.com/People")
 		.Get<IEnumerable<Person>>()
 		.Verify(r => r.Body.Count == 2)
 		.VerifyThat(r => r.StatusCode).Is(HttpStatusCode.OK);
@@ -36,19 +37,33 @@ Most of the time, testers will be calling your API and wanting to get back some 
 **Example:  Getting one entity**
 
 	Request
-		.WithUri("http://somehost.com/People/1")
+		.WithUri("http://www.somehost.com/People/1")
 		.Get<Person>()
 		.Verify(r => r.Body.Id = 1)
 		.Verify(r => r.Body.FirstName == "Todd")
 		.Verify(r => r.Body.LastName = "Meinershagen");
 
+**Example:  Getting a byte stream**
+
+	Request
+		.WithUri("http://www.somehost.com/Documents/1")
+		.GetAsBytes()
+		.Verify(r => r.Body.Length == 212);
+
+**Example:  Getting a dynamic return object**
+
+	Request
+		.WithUri("http://www.somehost.com/Person/1")
+		.GetAsDynamic()
+		.Verify(r => r.FirstName == "Todd");
+	
 ### Verifying a POST Request
 There will be times that testers want to create a resource and verify.  The Post() method provides the ability to specify a uri, an object to post, and the return type so that the tester can Verify() things in a strongly-typed setting.
 
 **Example:**
 
 	Request
-		.WithUri("http://somehost.com/People")
+		.WithUri("http://www.somehost.com/People")
 		.Post<Person, Guid>(new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
 		.VerifyThat(r => r.StatusCode).Is(HttpStatusCode.Created)
 		.Verify(r => r.Body != Guid.Empty)
@@ -60,7 +75,7 @@ There will be times testers want to delete a resource and verify.  The Delete() 
 **Example:**
 
 	Request
-		.WithUri(GetUriString(DeleteModule.PeopleResource) + "/" + DeleteId)
+		.WithUri("http://www.somehost.com/1")
 		.Delete();
 		.Verify(r => r.StatusCode == HttpStatusCode.NoContent);
 		.Verify(r => string.IsNullOrEmpty(r.Body));
@@ -75,7 +90,7 @@ Sometimes the fluent interface will not work for all test scenarios because you 
 	string locationUri;
 
 	Request
-		.WithUri("http://somehost.com/People")
+		.WithUri("http://www.somehost.com/People")
 		.Post<Person, Guid>(new Person{ Id = 2, FirstName = "Todd", LastName = "Meinershagen" })
 		.Store(out locationUri, r => r.Headers.Location.OriginalString);
 
@@ -92,14 +107,14 @@ The James.Testing.Rest library also provides methods for debugging your tests.  
 **Example:  Printing out a property**
 
 	Request
-		.WithUri("http://somehost.com/People/1")
+		.WithUri("http://www.somehost.com/People/1")
 		.Get<Person>()
 		.DebugPrint(r => r.Body.FirstName);
 
 **Example:  Printing out a message**
 
 	Request
-		.WithUri("http://somehost.com/People/1")
+		.WithUri("http://www.somehost.com/People/1")
 		.Get<Person>()
 		.DebugPrint("I am now going to verify the last name.")
 		.Verify(r => r.LastName == "Meinershagen");
