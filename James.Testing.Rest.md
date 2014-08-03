@@ -30,7 +30,7 @@ Most of the time, testers will be calling your API and wanting to get back some 
 
 	Request
 		.WithUri("http://www.somehost.com/Person/1")
-		.GetAsDynamic()
+		.Get()
 		.Verify(r => r.Body.FirstName == "Todd");
 	
 **Example:  Gathering a list of entities**
