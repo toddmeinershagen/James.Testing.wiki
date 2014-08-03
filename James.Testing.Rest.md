@@ -55,7 +55,7 @@ Most of the time, testers will be calling your API and wanting to get back some 
 	Request
 		.WithUri("http://www.somehost.com/Person/1")
 		.GetAsDynamic()
-		.Verify(r => r.FirstName == "Todd");
+		.Verify(r => r.Body.FirstName == "Todd");
 	
 ### Verifying a POST Request
 There will be times that testers want to create a resource and verify.  The Post() method provides the ability to specify a uri, an object to post, and the return type so that the tester can Verify() things in a strongly-typed setting.
