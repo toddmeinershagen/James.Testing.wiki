@@ -16,9 +16,9 @@ All requests begin with the Request keyword and use a fluent syntax going forwar
 		.WithQuery(new { Id = 1, Test = "Some test value." })
 		.Get<Person>(); //returns an IResponse<TResponse, TError>
 
-Notice that headers accepts an anonymous object with any number of properties.  For each property, a header will be sent.  If there are "_" in the name of the property, they will be replaced with "-" characters.  In this case, the x_requested_with property renders a header as "x-requested-with".  
+Notice that the WithHeaders() method accepts an anonymous object with any number of properties.  For each property, a header will be sent.  If there are "_" in the name of the property, they will be replaced with "-" characters.  In this case, the x_requested_with property renders a header as "x-requested-with".  
 
-Notice also that query accepts an anonymous object with any number of properties.  For each property, a query string parameter will be sent with its corresponding value.  All values are sent as strings, so the ToString() property of any value will be assigned.
+Notice also that WithQuery() method accepts an anonymous object with any number of properties.  For each property, a query string parameter will be sent with its corresponding value.  All values are sent as strings, so the ToString() property of any value will be assigned.
 
 All responses have a StatusCode, Body, and Headers.
 
