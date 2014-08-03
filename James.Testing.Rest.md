@@ -37,7 +37,7 @@ Most of the time, testers will be calling your API and wanting to get back some 
 
 	Request
 		.WithUri("http://somehost.com/People/1")
-		.Get<Person>("http://somehose.com/People")
+		.Get<Person>()
 		.Verify(r => r.Body.Id = 1)
 		.Verify(r => r.Body.FirstName == "Todd")
 		.Verify(r => r.Body.LastName = "Meinershagen");
