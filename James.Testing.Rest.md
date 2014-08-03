@@ -9,6 +9,7 @@ Requests
 All requests begin with the Request keyword and use a fluent syntax going forward.  No need for a novice coder to have to new() up any variables.  For any given request, you can add both headers and query string parameters, if you like.
 
 **Example:  All of the available parts of a request**
+
 	var response = Request
 		.WithUri("http://www.somehost.com")
 		.WithHeaders(new { x_requested_with = "XMLHttpRequest", FirstName = "Todd" })
