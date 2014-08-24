@@ -4,7 +4,11 @@ In order to add it to your projects, you can use the following in the NuGet pack
 
      >install-package James.Testing.Pdf
 
-Source can be found [here](https://github.com/toddmeinershagen/James.Testing).  Below is a description of the supported features. There will be more coming in the future!
+Source can be found [here](https://github.com/toddmeinershagen/James.Testing).  The library supports the following features.  Click on each link for a description of the supported features. There will be more coming in the future!
+
+* [Loading Content](https://github.com/toddmeinershagen/James.Testing/wiki/James.Testing.Pdf#loading-content)
+* [Verifying Content](https://github.com/toddmeinershagen/James.Testing/wiki/James.Testing.Pdf#verifying-content)
+* [Thread-Level Content for Content](https://github.com/toddmeinershagen/James.Testing/wiki/James.Testing.Pdf#thread-level-context-for-content)
 
 Loading Content
 -----------------
