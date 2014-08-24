@@ -7,7 +7,7 @@ Below is a description of the supported features. There will be more coming in t
 Loading Content
 -----------------
 
-All loading of content begin with the Content keyword.  It uses a fluent syntax going forward. No need for a novice coder to have to new() up any variables.  You can load content by either passing in a file path, byte array, or stream.
+All loading of content begins with the Content keyword.  It uses a fluent syntax going forward. No need for a novice coder to have to new() up any variables.  You can load content by either passing in a file path, byte array, or stream.
 
 **Example:  Loading Content - File Path**
 
