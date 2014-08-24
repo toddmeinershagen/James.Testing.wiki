@@ -11,19 +11,19 @@ Loading Content
 
 All loading of content begins with the Content keyword.  It uses a fluent syntax going forward. No need for a novice coder to have to new() up any variables.  You can load content by either passing in a file path, byte array, or stream.
 
-**Example:  Loading Content - File Path**
+**Loading Content from File Path**
 
 	Content
 		.From("c:\sample.pdf"))
 		.Verify(d => d.IsPdf() == true);
 
-**Example:  Loading Content - Byte Array**
+**Loading Content from Byte Array**
 
 	Content
 		.From(File.ReadAllBytes("c:\sample.pdf")))
 		.Verify(d => d.IsPdf() == true);
 
-**Example:  Loading Content - File Stream**
+**Loading Content from File Stream**
 
 	using (var stream = new FileStream("c:\sample.pdf"))
 	{
