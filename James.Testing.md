@@ -62,8 +62,12 @@ Sometimes in multi-threaded and integration tests, you need to wait until someth
 
 	Wait.Until(() => Test.Current.EventLogs.Count == 2);
 
-Note:  There are cases in which a predicate may never end up being true.  By default, the Wait.Until() method has a timeout of 15 seconds.  You can also configure that when calling the API.
-  
-**Example:**
+There are cases in which a predicate may never end up being true.  By default, the Wait.Until() method has a timeout of 15 seconds.  You can also configure that when calling the API by passing in a timeout period.
+
+**Example:  Timeout Expressed as TimeSpan**
 
 	Wait.Until(() => Test.Current.EventLogs.Count == 2, TimeSpan.FromSeconds(5));
+
+**Example:  Timeout Expressed as Integer - Seconds**
+
+	Wait.Until(() => Test.Current.EventLogs.Count == 2, 1);
