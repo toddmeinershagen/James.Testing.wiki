@@ -72,7 +72,7 @@ In addition, you can get access to the Text() of a given page within the documen
 
 	Content
 		.From("c:\sample.pdf")
-		.Verify(d => d.Page(1).Text.StartsWith("Net Charges"));
+		.Verify(d => d.Page(1).Text().StartsWith("Net Charges"));
 
 Thread-Level Context for Content
 --------------------------------
