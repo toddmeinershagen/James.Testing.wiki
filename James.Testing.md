@@ -66,10 +66,10 @@ Sometimes in multi-threaded and integration tests, you need to wait until someth
 
 There are cases in which a predicate may never end up being true.  By default, the Wait.Until() method has a timeout of 15 seconds.  You can also configure that when calling the API by passing in a timeout period.
 
-**Example:  Timeout Expressed as TimeSpan**
+**Timeout Expressed as TimeSpan**
 
 	Wait.Until(() => Test.Current.EventLogs.Count == 2, TimeSpan.FromSeconds(5));
 
-**Example:  Timeout Expressed as Integer - Seconds**
+**Timeout Expressed as Integer - Seconds**
 
-	Wait.Until(() => Test.Current.EventLogs.Count == 2, 1);
+	Wait.Until(() => Test.Current.EventLogs.Count == 2, timeoutInSeconds);
