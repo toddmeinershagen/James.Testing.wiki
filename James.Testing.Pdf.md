@@ -41,7 +41,7 @@ Once content has been loaded, you can verify things about that content.
 		.From("c:\sample.pdf")
 		.Verify(d => d.IsPdf() == true);
 
-Notice that the Verify() method from the James.Testing library is being used to check the IsPdf() method of the IContent that is returned after loading.  You can also check for the version of the .pdf document.
+Notice that the Verify() method from the James.Testing library is being used to check the IsPdf() method of the content that is returned after loading.  You can also check for the version of the .pdf document.
 
 **Example:  Verify that document is a .pdf with version**
 
