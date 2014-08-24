@@ -48,7 +48,13 @@ Content
 	.From("c:\sample.pdf")
 	.Verify(d => d.IsPdf() == true);
 ```
-Notice that the Verify() method from the James.Testing library is being used to check the IsPdf() method of the content that is returned after loading.
+Notice that the Verify() method from the James.Testing library is being used to check the IsPdf() method of the content that is returned after loading.  You don't have to use the Verify() method.  If you want to use another library such as FluentAssertions, you could write the same thing as follows:
+
+```csharp
+var content = Content
+	.From("c:\sample.pdf");
+content.IsPdf().Should().BeTrue();
+```
 
 **Verifying Document is a PDF with Version**
 
