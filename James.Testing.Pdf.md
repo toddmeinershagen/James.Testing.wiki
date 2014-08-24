@@ -37,40 +37,42 @@ Verifying Content
 
 Once content has been loaded, you can verify things about that content.
 
-**Example:  Verify that document is a .pdf**
+**Verifying Document is a PDF**
 
 	Content
 		.From("c:\sample.pdf")
 		.Verify(d => d.IsPdf() == true);
 
-Notice that the Verify() method from the James.Testing library is being used to check the IsPdf() method of the content that is returned after loading.  You can also check for the version of the .pdf document.
+Notice that the Verify() method from the James.Testing library is being used to check the IsPdf() method of the content that is returned after loading.
 
-**Example:  Verify that document is a .pdf with version**
+**Verifying Document is a PDF with Version**
+
+You can also check for the version of the .pdf document.
 
 	Content
 		.From("c:\sample.pdf")
 		.Verify(d => d.IsPdf(1.0) == true);
 
-You can also check for the number of pages contained within the document.
+**Verifying Document Has Number of Pages**
 
-**Example:  Verify that document has a number of pages**
+You can also check for the number of pages contained within the document.
 
 	Content
 		.From("c:\sample.pdf")
 		.Verify(d => d.Has(2).Pages == true);
 
-You can also check to see if various bits of content are contained within a certain page.  This content can currently be string or number-based.
+**Verifying Page Contains Content**
 
-**Example:  Verify that page has certain content**
+You can also check to see if content is contained within a certain page.  This content can currently be string or number-based.
 
 	Content
 		.From("c:\sample.pdf")
 		.Verify(d => d.Page(1).Contains("Net Charges"))
 		.Verify(d => d.Page(1).Contains(1.25));
 
-In addition, you can get access to the Text() of a given page within the document, and ask any questions that you could ask of a string.
+**Veryifying a Page's Text Property**
 
-**Example:  Verifying that a page's text has certain attributes**
+In addition, you can get access to the Text() of a given page within the document and ask any questions that you could ask of a string.
 
 	Content
 		.From("c:\sample.pdf")
@@ -81,7 +83,7 @@ Thread-Level Context for Content
 
 Once you have loaded content, you can refer to that content in other methods by calling the Current() property.  
 
-**Example:  Recovering content in second method**
+**Accessing Content in Multiple Methods**
 
 	[SetUp]
 	public void given_existing_file()
@@ -106,7 +108,7 @@ Once you have loaded content, you can refer to that content in other methods by 
 			.Verify(d => d.Has(3).Pages() == true);
 	}
 
-**Example:  Multi-threaded calling**
+**Accessing Content from Multiple Threads**
 
 	Action action1 = () =>
 	{
