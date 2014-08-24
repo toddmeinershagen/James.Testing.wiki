@@ -57,7 +57,7 @@ You can also check for the number of pages contained within the document.
 		.From("c:\sample.pdf")
 		.Verify(d => d.Has(2).Pages == true);
 
-You can also check to see if various bits of content are contained within a certain page.  This content can currently be string or number based.
+You can also check to see if various bits of content are contained within a certain page.  This content can currently be string or number-based.
 
 **Example:  Verify that page has certain content**
 
