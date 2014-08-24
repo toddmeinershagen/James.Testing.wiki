@@ -55,6 +55,7 @@ var content = Content
 	.From("c:\sample.pdf");
 content.IsPdf().Should().BeTrue();
 ```
+For all of the verifications below, you can use the same technique.  There is nothing in the James.Testing.Pdf library that forces assertions via the Verify() method.
 
 **Verifying Document is a PDF with Version**
 
