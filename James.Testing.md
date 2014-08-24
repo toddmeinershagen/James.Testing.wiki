@@ -2,7 +2,9 @@ James.Testing is general purpose testing library that provides action extensions
 
 You can add the assembly to your projects via NuGet Package Manager using the following.
 
-	>install-package James.Testing
+```
+>install-package James.Testing
+```
 
 Below is a description of the supported features.  
 
@@ -14,10 +16,11 @@ Many times in integration tests, there is a non-deterministic time period betwee
 
 **Example:**
 
-	var counter = 0;
-	Action action = () => counter++;
-	action.ExecuteWithRetries(times, waitTimeInSeconds);
-
+```csharp
+var counter = 0;
+Action action = () => counter++;
+action.ExecuteWithRetries(times, waitTimeInSeconds);
+```
 
 ### Executing an Action with a Timeout Period
 
@@ -25,9 +28,11 @@ In other cases, you might want to execute a given action for a given time period
 
 **Example:**
 
-	var counter = 0;
-	Action action = () => counter++;
-	action.ExecuteWithTimeout(timeoutInSeconds, waitTimeInSeconds);
+```csharp
+var counter = 0;
+Action action = () => counter++;
+action.ExecuteWithTimeout(timeoutInSeconds, waitTimeInSeconds);
+```
 
 ### Executing an Action while Gulping Exceptions
 
@@ -35,15 +40,17 @@ Sometimes when you execute an action you expect an exception to occur, but you d
 
 **Example:**
 
-	var counter = 0;
-	Action retryAction = () =>
-		{
-			while (counter++ < 3)
-			{}
-		};
+```csharp
+var counter = 0;
+Action retryAction = () =>
+	{
+		while (counter++ < 3)
+		{}
+	};
 
-	action.GulpException();
-	counter.Should().Be(3);
+action.GulpException();
+counter.Should().Be(3);
+```
 
 Wait Methods
 -----------------
@@ -52,24 +59,27 @@ Wait Methods
 Many times in multi-threaded and integration tests, you need to wait for a number of seconds or milliseconds for other events to process.  James.Testing now provides a more readable syntax for these events.
 
 **Example:**
-
-	Wait.For(1).Seconds();
-	Wait.For(250).Milliseconds();
+```csharp
+Wait.For(1).Seconds();
+Wait.For(250).Milliseconds();
+```
 
 ### Waiting Until Something is True
 
 Sometimes in multi-threaded and integration tests, you need to wait until something is true or that some state has been updated before moving forward.  The easiest way to deal with this is to let James.Testing wait until some predicate expression has come true.  
   
 **Example:**
-
-	Wait.Until(() => Test.Current.EventLogs.Count == 2);
+```csharp
+Wait.Until(() => Test.Current.EventLogs.Count == 2);
+```
 
 There are cases in which a predicate may never end up being true.  By default, the Wait.Until() method has a timeout of 15 seconds.  You can also configure that when calling the API by passing in a timeout period.
 
 **Timeout Expressed as TimeSpan**
-
-	Wait.Until(() => Test.Current.EventLogs.Count == 2, TimeSpan.FromSeconds(5));
-
+```csharp
+Wait.Until(() => Test.Current.EventLogs.Count == 2, TimeSpan.FromSeconds(5));
+```
 **Timeout Expressed as Integer - Seconds**
-
-	Wait.Until(() => Test.Current.EventLogs.Count == 2, timeoutInSeconds);
+```csharp
+Wait.Until(() => Test.Current.EventLogs.Count == 2, timeoutInSeconds);
+```
