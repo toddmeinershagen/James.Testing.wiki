@@ -110,6 +110,8 @@ Once you have loaded content, you can refer to that content in other methods by 
 
 **Accessing Content from Multiple Threads**
 
+The James.Testing.Pdf library is thread-safe.  In the example below, two actions are prepared loading different files.  Both actions are executed simultaneously within different threads and can maintain different content.  This is particularly useful in performance or load testing scenarios.
+
 	Action action1 = () =>
 	{
 		Content
@@ -131,5 +133,3 @@ Once you have loaded content, you can refer to that content in other methods by 
 	}
 
 	Parallel.Invoke(action1, action2);
-
-In the example above, two actions are prepared loading different files.  Both actions are executed simultaneously within different threads and can maintain different content.  This is particularly useful in performance or load testing cases.
