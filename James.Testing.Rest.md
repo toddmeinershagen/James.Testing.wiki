@@ -54,7 +54,7 @@ Most of the time, testers will be calling your API and wanting to get back some 
 
 	Request
 		.WithUri("http://www.somehost.com/Documents/1")
-		.GetAsBytes()
+		.Get<byte[]>()
 		.Verify(r => r.Body.Length == 212);
 
 ### Verifying a POST Request
