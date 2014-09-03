@@ -14,7 +14,7 @@ All requests begin with the Request keyword and use a fluent syntax going forwar
 		.WithUri("http://www.somehost.com")
 		.WithHeaders(new { x_requested_with = "XMLHttpRequest", FirstName = "Todd" })
 		.WithQuery(new { Id = 1, Test = "Some test value." })
-		.Get<Person>(); //returns an IResponse<TResponse, TError>
+		.Get(); //returns an IResponse<dynamic, dynamic>
 
 Notice that the WithHeaders() method accepts an anonymous object with any number of properties.  For each property, a header will be sent.  If there are "_" in the name of the property, they will be replaced with "-" characters.  In this case, the x_requested_with property renders a header as "x-requested-with".  
 
