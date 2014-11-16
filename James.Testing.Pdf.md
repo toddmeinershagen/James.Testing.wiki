@@ -52,8 +52,8 @@ Notice that the Verify() method from the James.Testing library is being used to 
 
 ```csharp
 var content = Content
-	.From("c:\sample.pdf");
-content.IsPdf().Should().BeTrue();
+	.From("c:\sample.pdf")
+	.VerifyThat(d => d.IsPdf().Should().BeTrue());
 ```
 For all of the verifications below, you can use the same technique.  There is nothing in the James.Testing.Pdf library that forces assertions via the Verify() method.
 
