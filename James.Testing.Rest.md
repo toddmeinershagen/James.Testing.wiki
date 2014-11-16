@@ -6,7 +6,7 @@ Below is a description of the supported features.  There will be more coming in 
 
 Requests
 -----------------
-All requests begin with the Request keyword and use a fluent syntax going forward.  No need for a novice coder to have to new() up any variables.  Below is the simplest form of assembling a request for GET operation against a resource.  All you need is a URI and the method call.
+All requests begin with the Request keyword and use a fluent syntax going forward.  No need for a novice coder to have to new() up any variables.  Below is the simplest request involving a GET against a resource.  All you need is a URI.
 
 **Example:  Simplest request**
 
