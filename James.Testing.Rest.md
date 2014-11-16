@@ -6,7 +6,15 @@ Below is a description of the supported features.  There will be more coming in 
 
 Requests
 -----------------
-All requests begin with the Request keyword and use a fluent syntax going forward.  No need for a novice coder to have to new() up any variables.  For any given request, you can add both headers and query string parameters, if you like.
+All requests begin with the Request keyword and use a fluent syntax going forward.  No need for a novice coder to have to new() up any variables.  Below is the simplest form of assembling a request for GET operation against a resource.  All you need is a URI and the method call.
+
+**Example:  Simplest request**
+
+	Request
+		.WithUri("http://www.somehost.com")
+		.Get(); //returns an IResponse<dynamic, dynamic>
+
+For any given request, you can add both headers and query string parameters, if you like.
 
 **Example:  All of the available parts of a request**
 
