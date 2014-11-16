@@ -30,6 +30,13 @@ Notice also that WithQuery() method accepts an anonymous object with any number 
 
 All responses have a StatusCode, Body, and Headers.
 
+	Request
+		.WithUri("http://www.somehost.com")
+		.Get();
+		.DebugPrint(r => r.StatusCode)
+		.DebugPrint(r => r.Body)
+		.DebugPrint(r => r.Headers);
+
 ### Verifying a GET Request
 
 Most of the time, testers will be calling your API and wanting to get back some information to verify.  The Get() method provides an interface for specifying the uri and return type so that the tester can Verify() things in a strongly-typed setting.
