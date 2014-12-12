@@ -55,6 +55,25 @@ action.GulpException();
 counter.Should().Be(3);
 ```
 
+### Executing an Action with Cleanup
+
+Sometimes when you are executing a set of actions, you need to make sure that even if your test fails, there is cleanup.  This is likely going to be handled in some kind of tear down or disposal function, but in the case where you need to handle everything within one test method, this extension method comes to the rescue.
+
+**Example:**
+```csharp
+Session session = null;
+
+Action action = () => 
+{
+    Thread.CurrentThread.CurrentCulture = new CultureInfo(threadCulture);
+    session = new Session(new LocalPhantomEnvironment());
+
+    session.CurrentCulture.Name.Should().Be(threadCulture);
+};
+
+action.ExecuteWithCleanup(() => session.End());
+```
+
 Wait Methods
 -----------------
 ### Waiting For a Time Period
