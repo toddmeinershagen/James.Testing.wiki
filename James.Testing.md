@@ -65,10 +65,10 @@ Session session = null;
 
 Action action = () => 
 {
-    Thread.CurrentThread.CurrentCulture = new CultureInfo(threadCulture);
+    Thread.CurrentThread.CurrentCulture = new CultureInfo("fr-FR");
     session = new Session(new LocalPhantomEnvironment());
 
-    session.CurrentCulture.Name.Should().Be(threadCulture);
+    session.CurrentCulture.Name.Should().Be("fr-FR");
 };
 
 action.ExecuteWithCleanup(() => session.End());
