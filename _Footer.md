@@ -1,2 +1,2 @@
 **James.Testing - A Suite of Testing Libraries**<br>
-[My Blog](http://toddmeinershagen.blogspot.com) | [Twitter @tmeinershagen](https://twitter.com/#!/tmeinershagen) | [Email](todd@meinershagen.net)
+[blog](http://toddmeinershagen.blogspot.com) | [twitter account](https://twitter.com/#!/tmeinershagen) | [email](todd@meinershagen.net)
