@@ -6,4 +6,5 @@
 * [James.Testing.Pdf](James.Testing.Pdf)
 * [James.Testing.Rest](James.Testing.Rest)
  * [Requests](James.Testing.Rest/#requests)
+ * [Troubleshooting](James.Testing.Rest/#troubleshooting)
 * [James.Testing.Wcf](James.Testing.Wcf)
