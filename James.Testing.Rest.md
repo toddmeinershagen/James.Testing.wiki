@@ -97,6 +97,8 @@ There will be times testers want to delete a resource and verify.  The Delete() 
 
 ### Verifying a PUT Request
 
+## Methods for Troubleshooting
+
 ### Storing Out Parameters
 Sometimes the fluent interface will not work for all test scenarios because you will need to make multiple calls and share data.  In order to do this, the library provides a Store() method to allow you to output data from your responses in local variables.
 
