@@ -5,12 +5,6 @@ You can add the assembly to your projects via NuGet Package Manager using the fo
 ```
 >install-package James.Testing
 ```
-
-Current, the library supports the following features.  Click on each link to read about each feature.  
-
-* [Action Extensions](https://github.com/toddmeinershagen/James.Testing/wiki/James.Testing#action-extensions)
-* [Wait Methods](https://github.com/toddmeinershagen/James.Testing/wiki/James.Testing#wait-methods)
-
 Action Extensions
 -----------------
 ### Executing an Action with Retries
