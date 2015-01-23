@@ -1,7 +1,7 @@
-James.Testing.Rest is a dead simple library for calling rest-based services.  It is designed to be simple enough for QA folks to leverage it in their own automation.  
-
 [![NuGet version (James.Testing.Rest)](https://img.shields.io/nuget/v/James.Testing.Rest.svg?style=flat)](https://www.nuget.org/packages/James.Testing.Rest/)
 [![NuGet version (James.Testing.Rest)](https://img.shields.io/nuget/dt/James.Testing.Rest.svg?style=flat)](https://www.nuget.org/packages/James.Testing.Rest/)
+
+James.Testing.Rest is a dead simple library for calling rest-based services.  It is designed to be simple enough for QA folks to leverage it in their own automation.  
 
 In order to add it to your projects, you can use the following in the NuGet package manager console.
 
