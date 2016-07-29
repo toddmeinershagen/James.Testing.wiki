@@ -11,7 +11,7 @@ Source can be found [here](https://github.com/toddmeinershagen/James.Testing).  
 * [Verifying Content](https://github.com/toddmeinershagen/James.Testing/wiki/James.Testing.Pdf#verifying-content)
 * [Thread-Level Content for Content](https://github.com/toddmeinershagen/James.Testing/wiki/James.Testing.Pdf#thread-level-context-for-content)
 
-**Note** - As of 1.0.3 release, the library depends on [Spire.Pdf](http://www.e-iceblue.com/Introduce/free-pdf-component.html) instead of [iTextSharp](http://itextpdf.com/).  This is due to licensing restrictions related to the old product.  [Spire.Pdf](http://www.e-iceblue.com/Introduce/free-pdf-component.html) is a commercial library, but this free version allows working with documents up to 10 pages.  If you need to work with documents that are larger, please add an issue so that we can release an [iTextSharp](http://itextpdf.com/) version that has a less permissive license.
+**Note** - As of 1.0.3 release, the library depends on [Spire.Pdf](http://www.e-iceblue.com/Introduce/free-pdf-component.html) instead of [iTextSharp](http://itextpdf.com/).  This is due to licensing restrictions related to the old product.  [Spire.Pdf](http://www.e-iceblue.com/Introduce/free-pdf-component.html) is a commercial library, but this free version allows working with documents up to 10 pages.  If you need to work with documents that are larger, please add an issue so that we can release a separate version for [iTextSharp](http://itextpdf.com/).
 
 Loading Content
 -----------------
