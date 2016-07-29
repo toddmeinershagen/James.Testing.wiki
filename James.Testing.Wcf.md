@@ -1,3 +1,5 @@
+[![James.Testing.Wcf](https://badge.fury.io/nu/james.testing.wcf.svg)](https://badge.fury.io/nu/james.testing.wcf)
+
 James.Testing.Rest is a dead simple library for calling soap-based services. It is designed to be simple enough for QA folks to leverage it in their own automation but powerful enough to be leveraged in multi-threaded scenarios such as performance testing. In order to add it to your projects, you can use the following in the NuGet package manager console.
 
      >install-package James.Testing.Wcf
