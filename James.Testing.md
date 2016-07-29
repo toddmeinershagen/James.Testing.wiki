@@ -1,3 +1,5 @@
+[![James.Testing](https://badge.fury.io/nu/james.testing.svg)](https://badge.fury.io/nu/james.testing)
+
 James.Testing is general purpose testing library that provides action extensions to aid in testing.  Source can be found [here](http://www.github.com/toddmeinershagen/james.testing). 
 
 You can add the assembly to your projects via NuGet Package Manager using the following.
