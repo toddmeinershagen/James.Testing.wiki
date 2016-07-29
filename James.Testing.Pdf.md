@@ -1,4 +1,4 @@
-[![James.Testing.Pdf](https://img.shields.io/nuget/v/James.Testing.Pdf)
+[![James.Testing.Pdf](https://img.shields.io/nuget/v/James.Testing.Pdf)]
 
 James.Testing.Pdf is a library for interacting with .pdf documents/content. It is designed to be simple enough for QA folks to leverage it in their own automation but powerful enough to be leveraged in multi-threaded scenarios such as performance testing. 
 
