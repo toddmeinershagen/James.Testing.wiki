@@ -1,3 +1,5 @@
+https://img.shields.io/nuget/v/James.Testing.Pdf
+
 James.Testing.Pdf is a library for interacting with .pdf documents/content. It is designed to be simple enough for QA folks to leverage it in their own automation but powerful enough to be leveraged in multi-threaded scenarios such as performance testing. 
 
 In order to add it to your projects, you can use the following in the NuGet package manager console.
