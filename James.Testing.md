@@ -41,13 +41,13 @@ Sometimes when you execute an action you expect an exception to occur, but you d
 
 ```csharp
 var counter = 0;
-Action retryAction = () =>
+Action failingAction = () =>
 	{
 		while (counter++ < 3)
 		{}
 	};
 
-action.GulpException();
+failingAction.GulpException();
 counter.Should().Be(3);
 ```
 
